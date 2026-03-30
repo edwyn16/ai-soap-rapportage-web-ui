@@ -1,73 +1,116 @@
-# React + TypeScript + Vite
+# AI SOAP Rapportage – Web & Mobile UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend prototype for an AI-assisted SOAP reporting flow in home care, designed for Zorg Advies.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 Project Overview
 
-## React Compiler
+This project was built as part of a front-end developer assignment.  
+The objective was to design and develop an intuitive user interface that connects to an AI-driven backend, aimed at reducing administrative workload in home care.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The selected use case is:
 
-## Expanding the ESLint configuration
+👉 **SOAP-rapportage (AI-assisted reporting)**  
+A care professional provides input (voice or text), after which AI generates a structured report that must be reviewed and approved.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🎯 Goal
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+To create a fast, intuitive, and scalable interface for care professionals who:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- work under time pressure  
+- are often mobile  
+- are not necessarily technical users  
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The system focuses on **supporting**, not replacing, the professional — ensuring full control over AI-generated output.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🔄 User Flow
+
+The implemented flow follows the real-world workflow of a caregiver:
+
+1. **Dashboard (Cliëntenoverzicht)**  
+   - Overview of clients  
+   - Quick access to reports  
+
+2. **Client Detail (Cliëntdossier)**  
+   - Client-specific information  
+   - Visit/report history  
+
+3. **Report Review (Rapportage Review)**  
+   - AI-generated SOAP report displayed  
+   - Editable sections  
+
+4. **AI Output Detail**  
+   - Detailed inspection of generated content  
+   - Focus on clarity and verification  
+
+5. **Approval Moment (Goedkeuringsmoment)**  
+   - Approve ✅  
+   - Edit ✏️  
+   - Reject ❌ with feedback  
+
+---
+
+## 🧠 Key Concept: Approval Flow
+
+A central part of this system is the **approval moment**.
+
+- AI generates suggestions  
+- The care professional validates the output  
+- Final responsibility always remains with the user  
+
+This ensures:
+- reliability  
+- accountability  
+- safe use of AI in healthcare  
+
+---
+
+## ⚙️ Tech Stack
+
+### Web
+- React  
+- TypeScript  
+- Vite  
+- Tailwind CSS  
+- React Router  
+
+### Mobile
+- React Native (Expo)
+
+### State & Architecture
+- Component-based structure  
+- Reusable UI components  
+- Modular feature separation  
+
+---
+
+## 🏗️ Project Structure
+
+```bash
+src/
+  app/
+    router/
+    providers/
+  components/
+    ui/
+    layout/
+    soap/
+    clients/
+  features/
+    dashboard/
+    clients/
+    reports/
+  hooks/
+  lib/
+    api/
+    utils/
+    constants/
+    validators/
+  pages/
+  store/
+  types/

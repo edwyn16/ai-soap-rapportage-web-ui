@@ -108,13 +108,33 @@ Mock data reflects realistic API responses and can be replaced with live endpoin
 ## 🏗️ Architecture
 
 ### Component Structure
-- Modular and reusable components  
-- Clear separation between:
-  - Dashboard
-  - Clients
-  - Reports
-  - AI Output
-  - Approval flow  
+
+The application is built using a modular, feature-based architecture to support scalability and reusability.
+
+Key components are designed around the reporting and approval workflow:
+
+- **SoapSectionCard**
+  - Displays individual SOAP sections (Subjective, Objective, Analysis, Plan)
+  - Supports expand/collapse for better readability
+  - Reused across report review and approval screens
+
+- **SoapOutputSectionCard**
+  - Presents AI-generated content in a structured and scannable format
+  - Separates AI output clearly from user input
+
+- **OutputActionsCard**
+  - Centralizes user actions such as approve, reject, and edit
+  - Designed to be reusable across future AI-driven workflows
+
+- **ReportBottomActionBar**
+  - Fixed action bar ensuring key actions are always accessible
+  - Optimized for usability during fast-paced workflows
+
+- **InputSourceCard / ReasoningCard / VersionHistoryCard**
+  - Provide transparency into AI decision-making
+  - Improve trust and explainability of AI output
+
+This structure allows the interface to scale easily when introducing new AI modules such as care plan generation or wound analysis.
 
 ### State Management
 - Local state using React hooks  

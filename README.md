@@ -1,116 +1,220 @@
-# AI SOAP Rapportage – Web & Mobile UI
+# AI SOAP Rapportage – Web Interface
 
-A frontend prototype for an AI-assisted SOAP reporting flow in home care, designed for Zorg Advies.
+## 🌐 Overview
+This project is a web-based frontend prototype developed as part of the Zorg Advies front-end assignment.
 
----
-
-## 📌 Project Overview
-
-This project was built as part of a front-end developer assignment.  
-The objective was to design and develop an intuitive user interface that connects to an AI-driven backend, aimed at reducing administrative workload in home care.
-
-The selected use case is:
-
-👉 **SOAP-rapportage (AI-assisted reporting)**  
-A care professional provides input (voice or text), after which AI generates a structured report that must be reviewed and approved.
+The application focuses on the **SOAP-reporting workflow**, where a care professional reviews, adjusts, and approves AI-generated reports.  
+It is designed to integrate with an AI-driven backend that automates administrative tasks in home care.
 
 ---
 
-## 🎯 Goal
+## 🎯 Assignment Scope
 
-To create a fast, intuitive, and scalable interface for care professionals who:
+This project fulfills the following requirements:
 
-- work under time pressure  
-- are often mobile  
-- are not necessarily technical users  
-
-The system focuses on **supporting**, not replacing, the professional — ensuring full control over AI-generated output.
+- Web interface built with React
+- Simulated backend using mock data
+- Focus on one AI-driven flow: **SOAP Rapportage**
+- Clear approval and validation process
+- User-centered design for healthcare professionals
 
 ---
 
-## 🔄 User Flow
+## 🔄 Chosen Flow: SOAP Rapportage
 
-The implemented flow follows the real-world workflow of a caregiver:
+The implemented flow simulates a real-world process:
 
-1. **Dashboard (Cliëntenoverzicht)**  
-   - Overview of clients  
-   - Quick access to reports  
+1. Care professional provides input (voice or text)
+2. AI generates a structured SOAP report
+3. Professional reviews the output
+4. Adjustments are made if needed
+5. Report is approved, rejected, or edited
 
-2. **Client Detail (Cliëntdossier)**  
-   - Client-specific information  
-   - Visit/report history  
+---
 
-3. **Report Review (Rapportage Review)**  
-   - AI-generated SOAP report displayed  
-   - Editable sections  
+## 🧭 User Flow
 
-4. **AI Output Detail**  
-   - Detailed inspection of generated content  
-   - Focus on clarity and verification  
+### 1. Dashboard (Cliëntenoverzicht)
+- Overview of all clients  
+- Quick access to recent reports  
 
-5. **Approval Moment (Goedkeuringsmoment)**  
-   - Approve ✅  
-   - Edit ✏️  
-   - Reject ❌ with feedback  
+### 2. Client Detail (Cliëntdossier)
+- Client-specific information  
+- Report and visit history  
+
+### 3. Report Review
+- Structured SOAP sections  
+- Expandable and editable content  
+
+### 4. AI Output Detail
+- Full AI-generated output  
+- Confidence indicators  
+- Reasoning transparency  
+- Version history  
+- Input source reference  
+
+### 5. Approval Flow (Key Feature)
+- Final validation step  
+- Actions:
+  - Approve
+  - Edit
+  - Reject with feedback  
 
 ---
 
 ## 🧠 Key Concept: Approval Flow
 
-A central part of this system is the **approval moment**.
+The system is built around a **human-in-the-loop approach**:
 
-- AI generates suggestions  
-- The care professional validates the output  
-- Final responsibility always remains with the user  
+- AI provides suggestions  
+- The care professional validates and finalizes  
+- Responsibility always remains with the user  
 
 This ensures:
-- reliability  
-- accountability  
-- safe use of AI in healthcare  
+- Reliability  
+- Accountability  
+- Safe AI adoption in healthcare  
+
+---
+
+## ✨ Core Features
+
+- Clear and structured SOAP report visualization  
+- Transparent AI output:
+  - Confidence levels  
+  - Reasoning insights  
+  - Version history  
+- Intuitive navigation between report stages  
+- Modular and reusable components  
+- Designed for speed and clarity under time pressure  
+
+---
+
+## 🧠 AI Integration (Simulated)
+
+This project uses **mock data** to simulate backend behavior.
+
+Expected backend capabilities:
+- Speech-to-text processing  
+- AI-generated SOAP reports  
+- Confidence scoring  
+- Clinical reasoning output  
+- Version tracking  
+
+Mock data reflects realistic API responses and can be replaced with live endpoints.
+
+---
+
+## 🏗️ Architecture
+
+### Component Structure
+- Modular and reusable components  
+- Clear separation between:
+  - Dashboard
+  - Clients
+  - Reports
+  - AI Output
+  - Approval flow  
+
+### State Management
+- Local state using React hooks  
+- Prepared for integration with API/state libraries  
+
+### Routing
+- Implemented with **React Router**
+- Dynamic routes using:
+  - `clientId`
+  - `reportId`
+
+---
+
+## 📁 Project Structure
+src/
+- app/
+--router/
+-- providers/
+- components/
+-- ui/
+-- layout/
+- features/
+-- dashboard/
+-- clients/
+-- reports/
+-- approval/
+-- aiOutput/
+lib/
+pages/
+types/
+
+---
+
+## 🎨 Design Decisions
+
+- Built for **non-technical healthcare professionals**
+- Focus on:
+  - Simplicity
+  - Speed
+  - Clarity  
+- Strong visual hierarchy for AI vs human actions  
+- Approval step emphasized as a **critical decision point**  
+- Consistent UI using reusable components  
+
+---
+
+## 📈 Scalability
+
+The interface is designed to scale with the backend:
+
+- Mock data can be replaced with real APIs  
+- Modular architecture supports feature expansion  
+- Ready for:
+  - Authentication  
+  - Real-time updates  
+  - Multi-client environments  
+  - Additional AI modules (e.g. care plans, wound analysis)  
 
 ---
 
 ## ⚙️ Tech Stack
 
-### Web
 - React  
 - TypeScript  
 - Vite  
 - Tailwind CSS  
 - React Router  
 
-### Mobile
-- React Native (Expo)
+---
 
-### State & Architecture
-- Component-based structure  
-- Reusable UI components  
-- Modular feature separation  
+## 🚀 Running the Project
+
+### Requirements
+- Node.js (v18+ recommended)
+- npm or yarn
+
+### Installation
+
+```bash
+npm install
+
+### Start Development Server
+npm run dev
+
+### Known Limitations
+- No real backend connection (mock data only)
+- No Authentication system
+- No persistent data storage
+- AI functionality is simulated
+
+### Submission Notes
+This project demonstrates:
+- A complete SOAP-reporting workflow
+- Strong UI/UX tailored for healthcare professionals
+- A clear approval and validation process
+- Scalable component architecture
+
+The focus was on building a realistic, intuitive, and production-ready frontend prototype aligned with Zorg Advies'vision of reducing administrative workload.
 
 ---
 
-## 🏗️ Project Structure
-
-```bash
-src/
-  app/
-    router/
-    providers/
-  components/
-    ui/
-    layout/
-    soap/
-    clients/
-  features/
-    dashboard/
-    clients/
-    reports/
-  hooks/
-  lib/
-    api/
-    utils/
-    constants/
-    validators/
-  pages/
-  store/
-  types/
+Author
+Edwyn R. Jones
